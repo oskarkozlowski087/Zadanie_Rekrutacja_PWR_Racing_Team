@@ -1,0 +1,10 @@
+W zadaniu wykurzystałem timer mikrokontrolera stm32.
+Skonfigurowałem timer w taki sposób aby co jakiś czas wysyłał sygnał.  sensie, że sprawdzano stan diody. Jeżeli świeciła program ją gasił i odwrotnie. Aby ustawić odpowiednią częstotliwość migania, wpisałem takie parametry , żeby odbywało się to w określonym odstępie czasu.
+Za pomocą kalkulatora i internetu wyliczyłem wartości które odpowiadały częstoliwości migania 5Hz.
+W programie użyłem pętli po to, aby program wykonywał się w sposób ciągły, a także dodałem tam ciągłe odświeżanie watchdoga.
+W programie został użyty watchdog czyli układ nadzorujący prace mikrokontrolera.
+Jego zadaniem w moim programie było zresetowanie układu, jeśli program przestanie działać poprawnie, np. jeśli się zawiesi.
+czyli w skrócie:
+1.Uruchamiając program mikrokontroler konfiguruje wszystkie potrzebne moduły.
+2. Generowane jest przerwanie co 0,1 sekundy, dzięki czemu dioda miga z częstotliwoscią 5 Hz
+3. W pętli program powtarza się i odświeża watchdoga.
